@@ -15,12 +15,10 @@
       <svg class="hand" viewBox="0 0 500 500" role="img" aria-labelledby="hand-title hand-description">
         <defs>
           <mask id="hand-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="500" style="mask-type: alpha">
-            <!-- The PNG's transparency clips ink to the photographed hand and arm. -->
             <image href="handup.png" width="500" height="500"></image>
           </mask>
         </defs>
         <image href="handup.png" width="500" height="500"></image>
-        <!-- Ink is drawn across the hand but only the PNG's opaque pixels show. -->
         <g class="ink" mask="url(#hand-mask)" aria-hidden="true"></g>
       </svg>
       <div class="tickle-notes" aria-hidden="true"></div>

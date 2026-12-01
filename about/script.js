@@ -8,7 +8,6 @@ const tracks = [
   { title: "Burnt Rice", artist: "Shawn Wasabi", src: "../music/burnt-rice.mp3" }
 ];
 
-// Keep the floating mascot in one shared template so it appears on every page.
 const mascotMarkup = `
   <div class="mascot-wrap" id="mascot">
     <img class="mascot" src="../images/dolly.png" alt="Dolly, the site mascot">
@@ -24,13 +23,12 @@ function showFirstVisitWarning() {
 
   const dialog = document.createElement("dialog");
   dialog.className = "welcome-warning";
-  dialog.setAttribute("aria-labelledby", "warning-title");
   dialog.innerHTML = `
-    <div class="warning-sparkle" aria-hidden="true">✦ ✧ ✦</div>
+    <div class="warning-sparkle">✦ ✧ ✦</div>
     <p class="eyebrow">before you enter the playhouse...</p>
     <h2 id="warning-title">Warnings</h2>
     <p>This project contains themes of depictions and implications of death, suicide, depression, self harm, abuse, sexual abuse, drugging, scopophobia and murder. if any of these are triggering to you, please don't force yourself to enter and remember to take breaks if needed.</p>
-    <button class="pill-link warning-dismiss" type="button">enter <span aria-hidden="true">♡</span></button>`;
+    <button class="pill-link warning-dismiss" type="button">enter <span>♡</span></button>`;
   document.body.append(dialog);
 
   function rememberWarningDismissal() {
@@ -73,7 +71,6 @@ let isShuffleOn = false;
 function updatePlaybackState(isPlaying) {
   player.classList.toggle("is-playing", isPlaying);
   playButton.textContent = isPlaying ? "Ⅱ" : "▶";
-  playButton.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
   playButton.title = isPlaying ? "Pause" : "Play";
   playerStatus.textContent = isPlaying ? "playing" : "paused";
 }
@@ -144,11 +141,10 @@ if (player) {
 
     shuffleButton.addEventListener("click", () => {
       isShuffleOn = !isShuffleOn;
-      shuffleButton.setAttribute("aria-pressed", String(isShuffleOn));
+      shuffleButton.classList.toggle("is-active", isShuffleOn);
       playerStatus.textContent = isShuffleOn ? "shuffle on" : (audio.paused ? "paused" : "playing");
     });
 
-    // Continue through the configured playlist when a track finishes.
     audio.addEventListener("ended", () => {
       void loadTrack(getNextTrackIndex(1), true);
     });
@@ -228,7 +224,6 @@ if (customCursor && window.matchMedia("(pointer: fine)").matches && !reducedMoti
   });
 }
 
-// Pick one illustrated ad for this visit and avoid showing the same one twice in a row.
 const adImage = document.querySelector("#ad-image");
 const adLink = document.querySelector("#ad-link");
 if (adImage && adLink) {
@@ -277,7 +272,6 @@ if (adImage && adLink) {
   adImage.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   adImage.alt = `${ad.title} — ${ad.subtitle}`;
   adLink.href = ad.href;
-  adLink.setAttribute("aria-label", `Visit ${ad.title}`);
   try {
     sessionStorage.setItem("moonbeam-motel-last-ad", String(adIndex));
   } catch (error) {

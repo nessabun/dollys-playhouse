@@ -31,7 +31,6 @@ let typingIndex = 0;
 let blipIndex = 0;
 
 function playBlip() {
-  // Reuse a small player pool so quick letters can overlap without playing the full file.
   const player = blipPlayers[blipIndex];
   blipIndex = (blipIndex + 1) % blipPlayers.length;
   player.pause();
@@ -42,7 +41,6 @@ function playBlip() {
       player.currentTime = 0;
     }, blipLength);
   }).catch((error) => {
-    // Autoplay restrictions and a player being reused can reject play without being actionable.
     if (error.name !== "NotAllowedError" && error.name !== "AbortError") {
       console.error("Could not play the dialogue blip.", error);
     }
@@ -119,13 +117,10 @@ document.addEventListener("pointermove", (event) => {
 });
 
 document.addEventListener("click", (event) => {
-  // Bee clicks are handled separately so they never advance dialogue.
   if (event.target.closest(".bee")) return;
 
-  // Keep the new splat dialogue from advancing before its delayed reveal.
   if (dialogueDelayTimer) return;
 
-  // A click during typing fills in the current line before advancing dialogue.
   if (typingTimer) {
     finishTyping();
     return;
@@ -152,24 +147,20 @@ document.addEventListener("click", (event) => {
     const nextSequence = sequences[beeClicks];
     beeImage.src = nextSequence.imagePath;
     beeImage.alt = nextSequence.name;
-    beeButton.setAttribute("aria-label", nextSequence.name);
     phase = "ready";
     dialogueBox.classList.add("is-hidden");
   }
 });
 
 beeButton.addEventListener("click", (event) => {
-  // Stop propagation in every state, including while a splat is on screen.
   event.stopPropagation();
 
   if (phase !== "ready") return;
 
-  // Each bee click replaces the image and begins its two-line dialogue.
   beeClicks += 1;
   const sequence = sequences[beeClicks - 1];
   beeImage.src = sequence.splatPath;
   beeImage.alt = `${sequence.name} splat`;
-  beeButton.setAttribute("aria-label", beeClicks === totalBeeClicks ? `Final ${sequence.name} splat` : `${sequence.name} splat`);
   const firstLine = beeClicks === totalBeeClicks ? finalSequenceLines[0] : "i was hurt.";
   setPhase("sting-first", firstLine, splatDialogueDelay);
 });

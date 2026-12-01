@@ -20,7 +20,6 @@ let returnToPinataTimer;
 let strikeTimer;
 let wiggleFrame;
 
-// Integrate a damped pendulum so the piñata keeps swinging naturally after a hit.
 function animateSwing(timestamp) {
   if (!lastFrameTime) lastFrameTime = timestamp;
   const deltaTime = Math.min((timestamp - lastFrameTime) / 1000, 0.04);
@@ -44,7 +43,6 @@ function animateSwing(timestamp) {
   window.requestAnimationFrame(animateSwing);
 }
 
-// Scatter short-lived paper pieces around the piñata when it is struck.
 function burstConfetti() {
   const sceneBounds = confettiLayer.getBoundingClientRect();
   const pinataBounds = pinataButton.getBoundingClientRect();
@@ -74,7 +72,6 @@ function burstConfetti() {
   confettiLayer.append(fragment);
 }
 
-// Add momentum, briefly swap the image, and replay the hit effects on every click.
 function hitPinata(event) {
   const bounds = pinataButton.getBoundingClientRect();
   const hitSide = event.clientX < bounds.left + bounds.width / 2 ? 1 : -1;

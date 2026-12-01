@@ -150,7 +150,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex="0"]:focus
 }
 .player-button:hover { color: #75495a; background: rgb(215 127 153 / 12%); transform: scale(1.1); }
 .player-button:disabled { cursor: not-allowed; opacity: .4; }
-.player-button[aria-pressed="true"] { color: var(--pink); }
+.player-button.is-active { color: var(--pink); }
 .play-button { width: 35px; height: 35px; color: #593944; background: #f7cbd7; font-size: 13px; }
 .play-button:hover { color: #593944; background: white; }
 .volume-control { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; }
@@ -284,7 +284,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex="0"]:focus
 .short-post h2 { font-size: 20px; }
 .short-post p { margin-bottom: 2px; }
 
-/* The archive is laid out like a keepsake book with a cover and paper pages. */
 .journal-book { display: grid; gap: 13px; }
 .book-cover {
   position: relative;

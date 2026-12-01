@@ -42,10 +42,6 @@ var has3d,
       out: 'mouseout'
     },
 
-  // Contansts used for each corner
-  //   | tl * tr |
-  // l | *     * | r
-  //   | bl * br |
 
   corners = {
     backward: ['bl', 'tl'],
@@ -53,68 +49,53 @@ var has3d,
     all: ['tl', 'bl', 'tr', 'br', 'l', 'r']
   },
 
-  // Display values
 
   displays = ['single', 'double'],
 
-  // Direction values
 
   directions = ['ltr', 'rtl'],
 
-  // Default options
 
   turnOptions = {
 
-    // Enables hardware acceleration
 
     acceleration: true,
 
-    // Display
 
     display: 'double',
 
-    // Duration of transition in milliseconds
 
     duration: 600,
 
-    // First page
 
     page: 1,
     
-    // Enables gradients
 
     gradients: true,
 
-    // Corners used when turning the page
 
     turnCorners: 'bl,br',
 
-    // Events
 
     when: null
   },
 
   flipOptions = {
 
-    // Size of the active zone of each corner
 
     cornerSize: 100
 
   },
 
-  // Number of pages in the DOM, minimum value: 6
 
   pagesInDOM = 6,
   
 
 turnMethods = {
 
-  // Singleton constructor
-  // $('#selector').turn([options]);
 
   init: function(options) {
 
-    // Define constants
     
     has3d = 'WebKitCSSMatrix' in window || 'MozPerspective' in document.body.style;
     hasRot = rotationAvailable();
@@ -122,7 +103,6 @@ turnMethods = {
 
     var i, that = this, pageNum = 0, data = this.data(), ch = this.children();
 
-    // Set initial configuration
 
     options = $.extend({
       width: this.width(),
@@ -148,33 +128,26 @@ turnMethods = {
 
 
 
-    // Add event listeners
 
     if (options.when)
       for (i in options.when)
         if (has(i, options.when))
           this.bind(i, options.when[i]);
 
-    // Set the css
 
     this.css({position: 'relative', width: options.width, height: options.height});
 
-    // Set the initial display
 
     this.turn('display', options.display);
 
-    // Set the direction
 
     if (options.direction!=='')
       this.turn('direction', options.direction);
     
-    // Prevent blue screen problems of switching to hardware acceleration mode
-    // By forcing hardware acceleration for ever
 
     if (has3d && !isTouch && options.acceleration)
       this.transform(translate(0, 0, true));
 
-    // Add pages from the DOM
 
     for (i = 0; i<ch.length; i++) {
       if ($(ch[i]).attr('ignore')!='1') {
@@ -182,7 +155,6 @@ turnMethods = {
       }
     }
 
-    // Event listeners
 
     $(this).bind(mouseEvents.down, data.eventHandlers.touchStart).
       bind('end', turnMethods._eventEnd).
@@ -195,18 +167,15 @@ turnMethods = {
     $(document).bind(mouseEvents.move, data.eventHandlers.touchMove).
       bind(mouseEvents.up, data.eventHandlers.touchEnd);
 
-    // Set the initial page
 
     this.turn('page', options.page);
 
-    // This flipbook is ready
 
     data.done = true;
 
     return this;
   },
 
-  // Adds a page from external data
 
   addPage: function(element, page) {
 
@@ -219,7 +188,6 @@ turnMethods = {
     if (data.destroying)
       return false;
 
-    // Read the page number from the className of `element` - format: p[0-9]+
 
     if ((currentPage = /\bp([0-9]+)\b/.exec($(element).attr('class'))))
       page = parseInt(currentPage[1], 10);
@@ -245,19 +213,15 @@ turnMethods = {
       else
         className = '';
 
-      // Stop animations
       if (data.done)
         this.turn('stop');
 
-      // Move pages if it's necessary
       if (page in data.pageObjs)
         turnMethods._movePages.call(this, page, 1);
 
-      // Increase the number of pages
       if (incPages)
         data.totalPages = lastPage;
 
-      // Add element
       data.pageObjs[page] = $(element).
         css({'float': 'left'}).
         addClass('page p' + page + className);
@@ -266,17 +230,14 @@ turnMethods = {
         data.pageObjs[page].removeClass('hard');
       }
 
-      // Add page
       turnMethods._addPage.call(this, page);
 
-      // Remove pages out of range
       turnMethods._removeFromDOM.call(this);
     }
 
     return this;
   },
 
-  // Adds a page
 
   _addPage: function(page) {
     
@@ -288,25 +249,21 @@ turnMethods = {
 
         if (!data.pageWrap[page]) {
 
-          // Wrapper
           data.pageWrap[page] = $('<div/>',
             {'class': 'page-wrapper',
               page: page,
               css: {position: 'absolute',
               overflow: 'hidden'}});
 
-          // Append to this flipbook
           this.append(data.pageWrap[page]);
 
           if (!data.pagePlace[page]) {
             
             data.pagePlace[page] = page;
-            // Move `pageObjs[page]` to wrapper
             data.pageObjs[page].appendTo(data.pageWrap[page]);
           
          }
 
-          // Set the size of the page
           var prop = turnMethods._pageSize.call(this, page, true);
           element.css({width: prop.width, height: prop.height});
           data.pageWrap[page].css(prop);
@@ -315,17 +272,14 @@ turnMethods = {
 
         if (data.pagePlace[page] == page) {
 
-         // If the page isn't in another place, create the flip effect
           turnMethods._makeFlip.call(this, page);
 
       }
         
       } else {
 
-        // Place
         data.pagePlace[page] = 0;
 
-        // Remove element from the DOM
         if (data.pageObjs[page])
           data.pageObjs[page].remove();
 
@@ -333,7 +287,6 @@ turnMethods = {
 
   },
 
-  // Checks if a page is in memory
   
   hasPage: function(page) {
 
@@ -341,7 +294,6 @@ turnMethods = {
   
   },
 
-  // Centers the flipbook
 
   center: function(page) {
     
@@ -374,7 +326,6 @@ turnMethods = {
 
   },
 
-  // Destroys the flipbook
 
   destroy: function () {
 
@@ -417,7 +368,6 @@ turnMethods = {
 
   },
 
-  // Checks if this element is a flipbook
 
   is: function() {
 
@@ -425,7 +375,6 @@ turnMethods = {
 
   },
 
-  // Sets and gets the zoom value
 
   zoom: function(newZoom) {
     
@@ -449,13 +398,9 @@ turnMethods = {
 
       $(this).turn('stop').
         turn('size', newWidth, newHeight);
-        /*.
-        css({marginTop: size.height * iz / 2 - newHeight / 2});*/
 
       if (data.opts.autoCenter)
         this.turn('center');
-      /*else
-        $(this).css({marginLeft: size.width * iz / 2 - newWidth / 2});*/
 
       turnMethods._updateShadow.call(this);
 
@@ -479,7 +424,6 @@ turnMethods = {
 
   },
 
-  // Gets the size of a page
 
   _pageSize: function(page, position) {
 
@@ -533,7 +477,6 @@ turnMethods = {
 
   },
 
-  // Prepares the flip effect for a page
 
   _makeFlip: function(page) {
 
@@ -553,7 +496,6 @@ turnMethods = {
         }).
         flip('disable', data.disabled);
 
-        // Issue about z-index
         turnMethods._setPageLoc.call(this, page);
 
         data.pageZoom[page] = data.zoom;
@@ -563,7 +505,6 @@ turnMethods = {
     return data.pages[page];
   },
 
-  // Makes pages within a range
 
   _makeRange: function() {
 
@@ -580,14 +521,6 @@ turnMethods = {
 
   },
 
-  // Returns a range of pages that should be in the DOM
-  // Example:
-  // - page in the current view, return true
-  // * page is in the range, return true
-  // Otherwise, return false
-  //
-  // 1 2-3 4-5 6-7 8-9 10-11 12-13
-  //   **  **  --   **  **
 
   range: function(page) {
 
@@ -625,7 +558,6 @@ turnMethods = {
 
   },
 
-  // Detects if a page is within the range of `pagesInDOM` from the current view
 
   _necessPage: function(page) {
     
@@ -639,7 +571,6 @@ turnMethods = {
     
   },
 
-  // Releases memory by removing pages from the DOM
 
   _removeFromDOM: function() {
 
@@ -652,7 +583,6 @@ turnMethods = {
     
   },
 
-  // Removes a page from DOM and its internal references
 
   _removePageFromDOM: function(page) {
 
@@ -686,13 +616,11 @@ turnMethods = {
 
   },
 
-  // Removes a page
 
   removePage: function(page) {
 
     var data = this.data();
 
-    // Delete all the pages
     if (page=='*') {
       
       while (data.totalPages!==0) {
@@ -706,23 +634,18 @@ turnMethods = {
         
       if (data.pageObjs[page]) {
 
-        // Stop animations
         this.turn('stop');
 
-        // Remove `page`
         turnMethods._removePageFromDOM.call(this, page);
 
         delete data.pageObjs[page];
 
       }
 
-      // Move the pages
       turnMethods._movePages.call(this, page, -1);
 
-      // Resize the size of this flipbook
       data.totalPages = data.totalPages-1;
 
-      // Check the current view
 
       if (data.page>data.totalPages) {
 
@@ -741,7 +664,6 @@ turnMethods = {
   
   },
 
-  // Moves pages
 
   _movePages: function(from, change) {
 
@@ -800,7 +722,6 @@ turnMethods = {
 
   },
 
-  // Sets or Gets the display mode
 
   display: function(display) {
 
@@ -819,7 +740,6 @@ turnMethods = {
       switch(display) {
         case 'single':
 
-          // Create a temporal page to use as folded page
 
           if (!data.pageObjs[0]) {
             this.turn('stop').
@@ -836,7 +756,6 @@ turnMethods = {
         break;
         case 'double':
 
-          // Remove the temporal page
 
           if (data.pageObjs[0]) {
             this.turn('stop').css({'overflow': ''});
@@ -865,7 +784,6 @@ turnMethods = {
   
   },
   
-  // Gets and sets the direction of the flipbook
 
   direction: function(dir) {
 
@@ -897,7 +815,6 @@ turnMethods = {
 
   },
 
-  // Detects animation
 
   animating: function() {
 
@@ -905,7 +822,6 @@ turnMethods = {
 
   },
 
-  // Gets the current activated corner
 
   corner: function() {
     
@@ -923,7 +839,6 @@ turnMethods = {
     return false;
   },
 
-  // Gets the data stored in the flipbook
 
   data: function() {
     
@@ -931,7 +846,6 @@ turnMethods = {
 
   },
 
-  // Disables and enables the effect
 
   disable: function(disable) {
 
@@ -951,7 +865,6 @@ turnMethods = {
 
   },
 
-  // Disables and enables the effect
 
   disabled: function(disable) {
 
@@ -963,7 +876,6 @@ turnMethods = {
 
   },
 
-  // Gets and sets the size
 
   size: function(width, height) {
 
@@ -1003,7 +915,6 @@ turnMethods = {
     }
   },
 
-  // Resizes each page
 
   resize: function() {
 
@@ -1025,7 +936,6 @@ turnMethods = {
 
   },
 
-  // Removes an animation from the cache
 
   _removeMv: function(page) {
 
@@ -1041,7 +951,6 @@ turnMethods = {
 
   },
 
-  // Adds an animation to the cache
   
   _addMv: function(page) {
 
@@ -1052,7 +961,6 @@ turnMethods = {
 
   },
 
-  // Gets indexes for a view
 
   _view: function(page) {
   
@@ -1067,7 +975,6 @@ turnMethods = {
 
   },
 
-  // Gets a view
 
   view: function(page) {
 
@@ -1082,7 +989,6 @@ turnMethods = {
 
   },
 
-  // Stops animations
 
   stop: function(ignore, animate) {
 
@@ -1122,7 +1028,6 @@ turnMethods = {
     return this;
   },
 
-  // Gets and sets the number of pages
 
   pages: function(pages) {
 
@@ -1147,7 +1052,6 @@ turnMethods = {
 
   },
 
-  // Checks missing pages
 
   _missing : function(page) {
     
@@ -1170,7 +1074,6 @@ turnMethods = {
 
   },
 
-  // Sets a page without effect
 
   _fitPage: function(page) {
 
@@ -1212,7 +1115,6 @@ turnMethods = {
 
   },
   
-  // Turns the page
 
   _turnPage: function(page) {
 
@@ -1300,7 +1202,6 @@ turnMethods = {
 
   },
 
-  // Gets and sets a page
 
   page: function(page) {
 
@@ -1339,7 +1240,6 @@ turnMethods = {
 
   },
 
-  // Turns to the next view
 
   next: function() {
 
@@ -1348,7 +1248,6 @@ turnMethods = {
   
   },
 
-  // Turns to the previous view
 
   previous: function() {
 
@@ -1357,7 +1256,6 @@ turnMethods = {
 
   },
 
-  // Shows a peeling corner
 
   peel: function(corner, animate) {
     
@@ -1400,8 +1298,6 @@ turnMethods = {
 
   },
 
-  // Adds a motion to the internal list
-  // This event is called in context of flip
 
   _addMotionPage: function() {
 
@@ -1413,7 +1309,6 @@ turnMethods = {
 
   },
 
-  // This event is called in context of flip
 
   _eventStart: function(e, opts, corner) {
 
@@ -1458,7 +1353,6 @@ turnMethods = {
     turnMethods._updateShadow.call(opts.turn);
   },
 
-  // This event is called in context of flip
 
   _eventEnd: function(e, opts, turned) {
   
@@ -1487,7 +1381,6 @@ turnMethods = {
     
   },
   
-  // This event is called in context of flip
 
   _eventPressed: function(e) {
 
@@ -1505,7 +1398,6 @@ turnMethods = {
 
   },
 
-  // This event is called in context of flip
 
   _eventReleased: function(e, point) {
 
@@ -1534,7 +1426,6 @@ turnMethods = {
 
   },
 
-  // This event is called in context of flip
   
   _flip: function(e) {
 
@@ -1550,7 +1441,6 @@ turnMethods = {
 
   },
 
- //
   _touchStart: function() {
     var data = this.data();
     for (var page in data.pages) {
@@ -1561,7 +1451,6 @@ turnMethods = {
     }
   },
   
-  //
   _touchMove: function() {
     var data = this.data();
     for (var page in data.pages) {
@@ -1571,7 +1460,6 @@ turnMethods = {
     }
   },
 
-  //
   _touchEnd: function() {
     var data = this.data();
     for (var page in data.pages) {
@@ -1581,7 +1469,6 @@ turnMethods = {
     }
   },
 
-  // Calculate the z-index value for pages during the animation
 
   calculateZ: function(mv) {
 
@@ -1613,7 +1500,6 @@ turnMethods = {
     return r;
   },
 
-  // Updates the z-index and display property of every page
 
   update: function() {
 
@@ -1622,7 +1508,6 @@ turnMethods = {
 
     if (this.turn('animating') && data.pageMv[0]!==0) {
 
-      // Update motion
 
       var p, apage, fixed,
         pos = this.turn('calculateZ', data.pageMv),
@@ -1654,7 +1539,7 @@ turnMethods = {
           if (pos.pageV[page])
             p.flip('resize');
           
-          if (data.tpage) { // Is it turning the page to `tpage`?
+          if (data.tpage) {
 
             p.flip('hover', false).
               flip('disable',
@@ -1675,7 +1560,6 @@ turnMethods = {
 
     } else {
 
-      // Update static pages
 
       for (page in data.pageWrap) {
 
@@ -1696,7 +1580,6 @@ turnMethods = {
     return this;
   },
 
-  // Updates the position and size of the flipbook's shadow
 
   _updateShadow: function() {
     
@@ -1760,8 +1643,6 @@ turnMethods = {
 
   },
 
-  // Sets the z-index and display property of a page
-  // It depends on the current view
 
   _setPageLoc: function(page) {
 
@@ -1806,7 +1687,6 @@ turnMethods = {
     return loc;
   },
 
-  // Gets and sets the options
 
   options: function(options) {
     
@@ -1818,36 +1698,29 @@ turnMethods = {
 
       var data = this.data();
 
-      // Set new values
 
       $.extend(data.opts, options);
       
-      // Set pages
 
       if (options.pages)
         this.turn('pages', options.pages);
 
-      // Set page
 
       if (options.page)
         this.turn('page', options.page);
 
-      // Set display
 
       if (options.display)
         this.turn('display', options.display);
       
-      // Set direction
 
       if (options.direction)
         this.turn('direction', options.direction);
 
-      // Set size
 
       if (options.width && options.height)
         this.turn('size', options.width, options.height);
       
-      // Add event listeners
 
       if (options.when)
         for (var eventName in options.when)
@@ -1861,7 +1734,6 @@ turnMethods = {
 
   },
 
-  // Gets the current version
 
   version: function() {
 
@@ -1870,11 +1742,9 @@ turnMethods = {
   }
 },
 
-// Methods and properties for the flip page effect
 
 flipMethods = {
 
-  // Constructor
 
   init: function(opts) {
 
@@ -2155,10 +2025,8 @@ flipMethods = {
         data.fwrapper.css({top: offset.top,
           left: offset.left});
 
-        //if (data.opts.turn) {
          offset = findPos(data.opts.turn[0]);
          data.fparent.css({top: -offset.top, left: -offset.left});
-        //}
       }
 
       this.flip('z', data.opts['z-index']);
@@ -2168,7 +2036,6 @@ flipMethods = {
 
   },
 
-  // Prepares the page by adding a general wrapper and another objects
 
   _addPageWrapper: function() {
 
@@ -2246,12 +2113,10 @@ flipMethods = {
       break;
     }
 
-    // Set size
     flipMethods.resize.call(this, true);
 
   },
 
-  // Takes a 2P point from the screen and applies the transformation
 
   _fold: function(point) {
 
@@ -2360,9 +2225,6 @@ flipMethods = {
               data.bshadow.appendTo(data.fpage);
             }
           }
-          /*data.bshadow.css({
-            backgroundColor: 'rgba(0,0,0,'+(0.1)+')'
-          })*/
           gradient(data.bshadow, point2D(gradientX * 100, 0), point2D((-gradientX + 1)*100, 0),
             [[0, 'rgba(0,0,0,0.3)'],[1, 'rgba(0,0,0,0)']],2);
           
@@ -2442,7 +2304,6 @@ flipMethods = {
               Math.round((left ? side -sideX : px+sideX)),
               Math.round((top) ? sideY : height - sideY));
           
-        // Gradients
           if (turnData.opts.gradients) {
 
             gradientSize = side*Math.sin(alpha);
@@ -2608,7 +2469,6 @@ flipMethods = {
 
         if (turnData.pages[data.folding]) {
          
-          // If we have flip available
 
           var flipData = turnData.pages[data.folding].data().f;
           
@@ -2617,7 +2477,6 @@ flipMethods = {
 
         } else if (turnData.pageWrap[data.folding]) {
           
-          // If we have the pageWrapper
 
           turnData.pageObjs[data.folding].
             appendTo(turnData.pageWrap[data.folding]);
@@ -3000,7 +2859,6 @@ flipMethods = {
 };
 
 
-// Processes classes
 
 function dec(that, methods, args) {
 
@@ -3016,7 +2874,6 @@ function dec(that, methods, args) {
 }
 
 
-// Attributes for a layer
 
 function divAtt(top, left, zIndex, overf) {
     
@@ -3031,7 +2888,6 @@ function divAtt(top, left, zIndex, overf) {
       
 }
 
-// Gets a 2D point from a bezier curve of four points
 
 function bezier(p1, p2, p3, p4, t) {
 
@@ -3044,7 +2900,6 @@ function bezier(p1, p2, p3, p4, t) {
 
 }
   
-// Converts an angle from degrees to radians
 
 function rad(degrees) {
   
@@ -3052,7 +2907,6 @@ function rad(degrees) {
 
 }
 
-// Converts an angle from radians to degrees
 
 function deg(radians) {
   
@@ -3060,7 +2914,6 @@ function deg(radians) {
 
 }
 
-// Gets a 2D point
 
 function point2D(x, y) {
   
@@ -3068,7 +2921,6 @@ function point2D(x, y) {
 
 }
 
-// Webkit 534.3 on Android wrongly repaints elements that use overflow:hidden + rotation
 
 function rotationAvailable() {
   var parts;
@@ -3081,7 +2933,6 @@ function rotationAvailable() {
   }
 }
 
-// Returns the traslate value
 
 function translate(x, y, use3d) {
   
@@ -3090,7 +2941,6 @@ function translate(x, y, use3d) {
 
 }
 
-// Returns the rotation value
 
 function rotate(degrees) {
   
@@ -3098,7 +2948,6 @@ function rotate(degrees) {
 
 }
 
-// Checks if a property belongs to an object
 
 function has(property, object) {
   
@@ -3106,7 +2955,6 @@ function has(property, object) {
 
 }
 
-// Gets the CSS3 vendor prefix
 
 function getPrefix() {
 
@@ -3122,7 +2970,6 @@ function getPrefix() {
 
 }
 
-// Detects the transitionEnd Event
 
 function getTransitionEnd() {
 
@@ -3143,7 +2990,6 @@ function getTransitionEnd() {
   }
 }
 
-// Gradients
 
 function gradient(obj, p0, p1, colors, numColors) {
 
@@ -3187,7 +3033,6 @@ function gradient(obj, p0, p1, colors, numColors) {
 }
 
 
-// Triggers an event
 
 function trigger(eventName, context, args) {
 
@@ -3201,7 +3046,6 @@ function trigger(eventName, context, args) {
     return '';
 }
 
-// JS Errors
 
 function turnError(message) {
 
@@ -3216,7 +3060,6 @@ function turnError(message) {
 
 }
 
-// Find the offset of an element ignoring its transformation
 
 function findPos(obj) {
 
@@ -3231,14 +3074,11 @@ function findPos(obj) {
 
 }
 
-// Checks if there's hard page compatibility
-// IE9 is the only browser that does not support hard pages
 
 function hasHardPage() {
   return (navigator.userAgent.indexOf('MSIE 9.0')==-1);
 }
 
-// Request an animation
 
 window.requestAnim = (function() {
   return window.requestAnimationFrame ||
@@ -3252,7 +3092,6 @@ window.requestAnim = (function() {
 
 })();
 
-// Extend $.fn
 
 $.extend($.fn, {
 
@@ -3341,7 +3180,6 @@ $.extend($.fn, {
   }
 });
 
-// Export some globals
 
 $.isTouch = isTouch;
 $.mouseEvents = mouseEvents;

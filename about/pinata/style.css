@@ -29,7 +29,6 @@ body {
   overflow: hidden;
 }
 
-/* Keep the play area sized to the visible mobile viewport as browser bars move. */
 @supports (height: 100dvh) {
   body,
   .scene {
@@ -190,7 +189,6 @@ body.is-striking .stick-cursor {
   }
 
   .hanger {
-    /* Fit small screens while leaving room below the title and above the bottom edge. */
     top: clamp(150px, 23svh, 210px);
     width: min(84vw, 42svh, 390px);
     height: min(84vw, 42svh, 390px);

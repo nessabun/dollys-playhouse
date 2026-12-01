@@ -28,13 +28,11 @@ let wordCount = 0;
 let dripTimer;
 const maxDrawWords = 60;
 
-// Read the PNG's alpha channel so transparent space around the hand isn't interactive.
 handHitImage.addEventListener("load", () => {
   hitContext.drawImage(handHitImage, 0, 0, 500, 500);
 });
 handHitImage.src = "handup.png";
 
-// Hide the buildup when drawing resumes, then restart its five-second idle delay.
 function clearDrawWords() {
   window.clearInterval(wordTimer);
   wordTimer = undefined;
@@ -42,7 +40,6 @@ function clearDrawWords() {
   overlay.replaceChildren();
 }
 
-// The prompts accumulate and overlap, but stop growing after a screen-filling layer.
 function addDrawWord() {
   if (wordCount >= maxDrawWords) {
     window.clearInterval(wordTimer);
@@ -61,7 +58,6 @@ function addDrawWord() {
   wordCount += 1;
 }
 
-// Show the first word after five idle seconds and add more at a steady pace.
 function showDrawPromptLater() {
   window.clearTimeout(promptTimer);
   promptTimer = window.setTimeout(() => {
@@ -81,7 +77,6 @@ function handPointFromEvent(event) {
   return point.matrixTransform(screenMatrix.inverse());
 }
 
-// Convert a point on the hand image into screen coordinates for falling drips.
 function handScreenPoint(x, y) {
   const screenMatrix = hand.getScreenCTM();
   if (!screenMatrix) return null;
@@ -92,7 +87,6 @@ function handScreenPoint(x, y) {
   return point.matrixTransform(screenMatrix);
 }
 
-// Let each drop fall from the bottom edge of the arm to the bottom of the viewport.
 function addFallingDrip() {
   const armX = 180 + Math.random() * 105;
   const point = handScreenPoint(armX, 498);
@@ -119,7 +113,6 @@ function startDripping() {
   dripTimer = window.setInterval(addFallingDrip, 320);
 }
 
-// Lines span the hand image; the SVG mask trims them to the PNG silhouette.
 function addInkLine(y) {
   const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
   line.setAttribute("class", "ink-line");
@@ -135,7 +128,6 @@ function addInkLine(y) {
   if (lineCount >= dripThreshold) startDripping();
 }
 
-// Place a short-lived reaction close to each new ink mark.
 function addTickleNote(clientX, clientY) {
   const bounds = stage.getBoundingClientRect();
   const note = document.createElement("span");
@@ -154,7 +146,6 @@ function addTickleNote(clientX, clientY) {
 }
 
 function tickleHand() {
-  // Restart the short shake whenever the pointer enters the hand silhouette.
   hand.classList.remove("is-tickled");
   void hand.getBoundingClientRect();
   hand.classList.add("is-tickled");
@@ -190,5 +181,4 @@ document.addEventListener("pointerleave", () => {
   wasOverHand = false;
 });
 
-// Start the idle countdown as soon as the page is ready.
 showDrawPromptLater();

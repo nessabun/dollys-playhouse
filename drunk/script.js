@@ -13,7 +13,6 @@ const sounds = {
   deep: "blip/deep-ah.mp3",
   music: "music-bg/party-bgsound.mp3"
 };
-// Rotate through short-lived players so rapid character blips can overlap.
 const blipPlayers = {
   normal: makeBlipPool(sounds.normal),
   deep: makeBlipPool(sounds.deep)
@@ -33,7 +32,6 @@ let drinkCount = 0;
 let musicFadeTimer;
 let hauntingTimer;
 
-// Sequence state is shared by dialogue and action handlers to move between scenes.
 function makeBlipPool(source) {
   return Array.from({ length: 5 }, () => {
     const player = new Audio(source);
@@ -134,7 +132,6 @@ function beginParty() {
       console.error("Could not play the party soundtrack.", error);
     }
   });
-  // Give the party scene a moment to settle before presenting the first drink.
   window.setTimeout(() => beginDrinks("intro"), 2000);
 }
 
@@ -151,7 +148,6 @@ function showDrinkButton() {
 function drink() {
   hideAction();
   cup.src = "images/cup-drink.png";
-  // Restore the held cup after each sip, then choose the next story beat.
   window.setTimeout(() => {
     cup.src = "images/cup-hold.png";
     drinkCount += 1;
@@ -261,7 +257,6 @@ function fadeToMan() {
     requestAnimationFrame(() => {
       backdrop.classList.add("is-visible");
       window.setTimeout(() => {
-        // Reveal one scattered whisper each second during the eight-second shot.
         let revealCount = 0;
         hauntingTimer = window.setInterval(() => {
           const word = document.createElement("span");
