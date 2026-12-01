@@ -11,26 +11,26 @@
 <body>
   <main class="page">
 
-    <section class="stage" aria-label="Interactive palm illustration">
-      <svg class="hand" viewBox="0 0 500 500" role="img" aria-labelledby="hand-title hand-description">
+    <section class="stage">
+      <svg class="hand" viewBox="0 0 500 500">
         <defs>
           <mask id="hand-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="500" style="mask-type: alpha">
             <image href="handup.png" width="500" height="500"></image>
           </mask>
         </defs>
         <image href="handup.png" width="500" height="500"></image>
-        <g class="ink" mask="url(#hand-mask)" aria-hidden="true"></g>
+        <g class="ink" mask="url(#hand-mask)"></g>
       </svg>
-      <div class="tickle-notes" aria-hidden="true"></div>
+      <div class="tickle-notes"></div>
     </section>
   </main>
 
-  <div class="falling-ink" aria-hidden="true"></div>
+  <div class="falling-ink"></div>
 
-  <div class="draw-overlay" id="draw-overlay" aria-hidden="true">
+  <div class="draw-overlay" id="draw-overlay">
   </div>
 
-  <div class="hmm-cursor" aria-hidden="true">
+  <div class="hmm-cursor">
     <img src="hmm.png" alt="">
   </div>
 

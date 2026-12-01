@@ -9,17 +9,17 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="scene" aria-label="Drinking minigame">
+  <main class="scene">
     <img class="backdrop" id="backdrop" src="images/party-bg.jpg" alt="">
     <img class="party-foreground" id="partyForeground" src="images/party-fg.jpg" alt="">
     <img class="cup" id="cup" src="images/cup-hold.png" alt="">
-    <div class="color-flash" aria-hidden="true"></div>
-    <div class="haunting-text" id="hauntingText" aria-hidden="true"></div>
+    <div class="color-flash"></div>
+    <div class="haunting-text" id="hauntingText"></div>
   </main>
 
-  <section class="dialogue is-hidden" id="dialogue" aria-live="polite" aria-atomic="true">
+  <section class="dialogue is-hidden" id="dialogue">
     <p class="dialogue-text" id="dialogueText"></p>
-    <button class="continue" id="continueButton" type="button" aria-label="Continue" hidden>&gt;</button>
+    <button class="continue" id="continueButton" type="button" hidden>&gt;</button>
   </section>
 
   <button class="action-button" id="actionButton" type="button" hidden></button>

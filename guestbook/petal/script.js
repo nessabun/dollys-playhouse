@@ -28,7 +28,6 @@ for (let index = 0; index < petalCount; index += 1) {
   petal.className = "petal";
   petal.type = "button";
   petal.style.setProperty("--angle", `${index * (360 / petalCount)}deg`);
-  petal.setAttribute("aria-label", `Pluck petal ${index + 1} of ${petalCount}`);
   petal.addEventListener("click", () => pluckPetal(petal));
   petals.append(petal);
 }

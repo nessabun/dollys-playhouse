@@ -89,7 +89,6 @@ function openWatcher(watcher) {
 
   openedWatchers.add(watcher);
   watcher.classList.add("is-open");
-  watcher.setAttribute("aria-pressed", "true");
   if (openedWatchers.size >= 2) revealMessageAfterDelay();
 }
 
@@ -132,10 +131,8 @@ function addWatchers() {
     const watcher = document.createElement("button");
     watcher.className = "watcher";
     watcher.type = "button";
-    watcher.setAttribute("aria-label", `Reveal hidden eye, location ${index + 1}`);
-    watcher.setAttribute("aria-pressed", "false");
     watcher.innerHTML = `
-      <span class="eye" aria-hidden="true"><span class="pupil"></span></span>`;
+      <span class="eye"><span class="pupil"></span></span>`;
     watcher.addEventListener("pointerenter", () => openWatcher(watcher));
     watcher.addEventListener("focus", () => openWatcher(watcher));
     watcher.addEventListener("click", () => openWatcher(watcher));
