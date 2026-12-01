@@ -1,7 +1,9 @@
 var raster = new Raster('images/raster-hang.jpeg');
+raster.visible = false;
 var loaded = false;
 
 raster.on('load', function() {
+  raster.visible = true;
   loaded = true;
   onResize();
 });
