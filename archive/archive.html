@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff3f6">
+  <title>Journal — Dolly's Playhouse</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="site-shell" id="top">
+    <header class="topbar">
+      <a class="brand" href="../home/index.html"><span class="brand-star" aria-hidden="true">୨୧</span> dolly's playhouse</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../home/index.html">home</a>
+        <a class="nav-link" href="../about/about.html">about</a>
+        <a class="nav-link is-current" href="../archive/archive.html" aria-current="page">archive</a>
+        <a class="nav-link" href="../guestbook/guestbook.html">guestbook</a>
+      </nav>
+      <span class="online-note"><span class="online-dot"></span> online-ish</span>
+    </header>
+    <!-- Add MP3 files to the playlist in script.js; these custom controls stay independent of the audio element. -->
+    <section class="music-player" aria-label="Music player">
+      <div class="record-art" aria-hidden="true"><span>♫</span></div>
+      <div class="track-info" aria-live="polite">
+        <span class="eyebrow">now spinning <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span></span>
+        <strong id="track-title">your playlist</strong>        <span id="track-artist">Bunny's Cozy Corner</span>
+      </div>
+      <div class="player-controls">
+        <button class="player-button" id="shuffle-button" type="button" aria-label="Shuffle" aria-pressed="false" title="Shuffle" disabled>⤨</button>
+        <button class="player-button" id="previous-button" type="button" aria-label="Previous track" title="Previous track" disabled>|◀</button>
+        <button class="player-button play-button" id="play-button" type="button" aria-label="Play" title="Play" disabled>▶</button>
+        <button class="player-button" id="next-button" type="button" aria-label="Next track" title="Next track" disabled>▶|</button>
+      </div>
+      <label class="volume-control" for="volume-slider"><span aria-hidden="true">♪</span><input id="volume-slider" type="range" min="0" max="100" value="65" aria-label="Player volume"><output id="volume-value" for="volume-slider">65</output></label>
+      <span class="player-status" id="player-status" aria-live="polite">add MP3 tracks in script.js</span>
+      <audio id="audio-player" preload="metadata"></audio>
+    </section>
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">a safe place · est. 2016</p>
+          <h1 id="page-title">Pages from<br><span>my journal</span></h1>
+          <p class="hero-intro">A collection of memories, thoughts and more. All made with love.</p>
+          <a class="pill-link" href="../home/index.html">back home <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-sticker" aria-label="A little reminder to stay cozy"><span class="sticker-star" aria-hidden="true">✦</span><span>stay<br>safe!</span><span class="sticker-sparkle" aria-hidden="true">✧</span></div>
+      </section>
+      <div class="content-grid">
+        <aside class="left-column">
+          <section class="panel mini-panel">
+            <div class="panel-heading"><h2>what's inside</h2><span aria-hidden="true">☁</span></div>
+            <ul class="little-list"><li>life lately</li><li>thoughts and dreams</li><li>things i love</li></ul>
+          </section>
+        </aside>
+        <section class="center-column">
+          <div class="journal-book">
+            <div class="book-cover">
+              <span class="cover-ornament" aria-hidden="true">✿</span>
+              <p class="cover-kicker">dolly's collection</p>
+              <h2>Playhouse<br>Journal</h2>
+              <span class="cover-rule"></span>
+              <p class="cover-volume">volume one · 2016</p>
+              <a href="#book-contents" class="cover-open">open the book <span aria-hidden="true">↘</span></a>
+              <span class="cover-bottom" aria-hidden="true">☾ ✦ ☽</span>
+            </div>
+            <div class="book-pages" id="book-contents">
+              <nav class="book-index" aria-label="Journal table of contents">
+                <p class="book-page-label">inside my head</p>
+                <h3>Contents</h3>
+                <a href="#entry-three"><span>01</span> Shopping</a>
+                <a href="#entry-two"><span>02</span> Lonely</a>
+                <a href="#entry-one"><span>03</span> Spiral</a>
+                <a class="book-secret" href="../drunk/index.html" target="_blank" rel="noopener noreferrer" title="???">✿</a>
+                <span class="page-number">i</span>
+              </nav>
+              <article class="book-page" id="entry-three">
+                <p class="book-page-label">entry no. 01 <span>march 12, 2016</span></p>
+                <h3>Shopping &amp; naptime</h3>
+                <p>I went to the mall today. Felt like treating myself to some new clothes and trinkets. Ended up coming home with more than expected and a new friend; a big bunny plush.</p>
+                <p>He reminded me of Honey-senpai's Usa-chan from Ouran High School Host Club. I got attached pretty quickly. I decided to name him V. Totally not named after a certain someone... o3o</p>
+                <p>Needless to say, I took a big nap when I got home and dreamt of him hehe.</p>
+                <span class="book-scribble" aria-hidden="true">✧</span>
+                <span class="page-number">01</span>
+              </article>
+              <article class="book-page" id="entry-two">
+                <p class="book-page-label">entry no. 02 <span>april 20, 2016</span></p>
+                <h3>Alone</h3>
+                <p>The house is quiet without the monsters. I like it. But it's starting to get dirty. I'm too lazy to clean.</p>
+                <p>V is great company, anyway. Who needs other people in the house, right?</p>
+                <span class="book-scribble" aria-hidden="true">♡</span>
+                <span class="page-number">02</span>
+              </article>
+              <article class="book-page" id="entry-one">
+                <p class="book-page-label">entry no. 03 <span>june 6, 2016</span></p>
+                <h3>I can't take it</h3>
+                <p>It's quiet. Too quiet. I feel like I'm being watched. V also watches me. Does he move when I'm not looking?</p>
+                <p>I shouldn't have gone to that party. I regret so much. My body no longer feels like mine.</p>
+                <p>I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. I can't take it. </p>
+                <a class="book-last-link" href="../home/index.html">close the book &amp; go home ↗</a>
+                <span class="page-number">03</span>
+              </article>
+            </div>
+          </div>
+        </section>
+        <aside class="right-column">
+          <section class="panel link-panel">
+            <div class="panel-heading"><h2>explore</h2><span aria-hidden="true">✧</span></div>
+            <p class="section-hint">little doors to other rooms</p>
+            <div class="icon-grid">
+              <a class="icon-card" href="../about/about.html"><span class="icon-art">♡</span><span>about me</span></a>
+              <a class="icon-card" href="../guestbook/guestbook.html"><span class="icon-art">✎</span><span>guestbook</span></a>
+              <a class="icon-card" href="../home/index.html"><span class="icon-art">⌂</span><span>home</span></a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <footer class="site-footer"><span>made with hopes &amp; dreams</span><a href="../home/index.html">back to home ↑</a></footer>
+  </div>
+  <div class="sparkle-cursor" aria-hidden="true">✦</div>
+</body>
+</html>

@@ -1,0 +1,254 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 72%, rgba(244, 115, 163, 0.16) 0 9px, transparent 10px),
+    radial-gradient(circle at 86% 28%, rgba(247, 158, 69, 0.18) 0 12px, transparent 13px),
+    #fff5df;
+  color: #543c5e;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+/* Keep the play area sized to the visible mobile viewport as browser bars move. */
+@supports (height: 100dvh) {
+  body,
+  .scene {
+    min-height: 100dvh;
+  }
+}
+
+.intro {
+  position: absolute;
+  z-index: 1;
+  top: clamp(20px, 4vh, 42px);
+  right: 16px;
+  left: 16px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.intro h1 {
+  margin: 0;
+  color: #e85c94;
+  font-size: clamp(30px, 5vw, 54px);
+  line-height: 1;
+  text-shadow: 2px 3px 0 #f7d447;
+}
+
+.intro p {
+  margin: 12px 0 0;
+  color: #765b79;
+  font-size: clamp(14px, 2vw, 18px);
+}
+
+.hanger {
+  position: absolute;
+  top: 13vh;
+  left: 50%;
+  width: min(48vw, 400px, 48svh);
+  height: min(48vw, 400px, 48svh);
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.rope {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: calc(50% - 2px);
+  width: 8px;
+  height: calc(82px + 50%);
+  border: 1px solid rgba(95, 63, 49, 0.35);
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    45deg,
+    #9c6845 0 3px,
+    #e0b37b 3px 6px
+  );
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.pinata {
+  position: absolute;
+  top: 82px;
+  left: 0;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  outline-offset: 6px;
+  background: transparent;
+  cursor: none;
+  touch-action: manipulation;
+}
+
+.pinata img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pinata.is-hit img {
+  animation: pinata-wiggle 320ms ease-in-out;
+}
+
+.confetti-layer {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--piece-width);
+  height: var(--piece-height);
+  border-radius: 2px;
+  background: var(--piece-color);
+  opacity: 0;
+  animation: confetti-burst 850ms cubic-bezier(0.18, 0.65, 0.35, 1) forwards;
+}
+
+.stick-cursor {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  display: none;
+  width: 128px;
+  height: 128px;
+  pointer-events: none;
+  transform-origin: 15% 12%;
+  will-change: left, top, transform;
+}
+
+.stick-cursor img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+body.stick-active,
+body.stick-active .pinata {
+  cursor: none;
+}
+
+body.stick-active .stick-cursor {
+  display: block;
+}
+
+body.is-striking .stick-cursor {
+  transform: rotate(-18deg) scale(0.94);
+}
+
+@media (max-width: 600px) {
+  .intro {
+    top: max(20px, env(safe-area-inset-top));
+  }
+
+  .intro p {
+    margin-top: 10px;
+  }
+
+  .hanger {
+    /* Fit small screens while leaving room below the title and above the bottom edge. */
+    top: clamp(150px, 23svh, 210px);
+    width: min(84vw, 42svh, 390px);
+    height: min(84vw, 42svh, 390px);
+  }
+
+  .stick-cursor {
+    width: 104px;
+    height: 104px;
+  }
+}
+
+@media (pointer: coarse) {
+  .stick-cursor {
+    display: none !important;
+  }
+
+  .pinata {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .intro {
+    top: 12px;
+  }
+
+  .intro p {
+    margin-top: 6px;
+  }
+
+  .hanger {
+    top: 100px;
+    width: min(40vw, 66svh, 280px);
+    height: min(40vw, 66svh, 280px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pinata.is-hit img,
+  .confetti-piece {
+    animation-duration: 1ms;
+  }
+}
+
+@keyframes pinata-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+@keyframes confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift-x), var(--drift-y)) rotate(var(--spin));
+  }
+}

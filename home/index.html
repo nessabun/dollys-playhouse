@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff3f6">
+  <title>Dolly's Playhouse</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="site-shell" id="top">
+    <header class="topbar">
+      <a class="brand" href="../home/index.html">
+        <span class="brand-star">୨୧</span> dolly's playhouse
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link is-current" href="../home/index.html">home</a>
+        <a class="nav-link" href="../about/about.html">about</a>
+        <a class="nav-link" href="../archive/archive.html">archive</a>
+        <a class="nav-link" href="../guestbook/guestbook.html">guestbook</a>
+      </nav>
+      <span class="online-note"><span class="online-dot"></span> online-ish</span>
+    </header>
+
+    <section class="music-player">
+      <div class="record-art"><span>♫</span></div>
+      <div class="track-info">
+        <span class="eyebrow">now spinning <span class="equalizer"><i></i><i></i><i></i></span></span>
+        <strong id="track-title">your playlist</strong>
+        <span id="track-artist">Dolly's Playhouse</span>
+      </div>
+      <div class="player-controls">
+        <button class="player-button" id="shuffle-button" type="button" aria-label="Shuffle" aria-pressed="false" title="Shuffle" disabled>⤨</button>
+        <button class="player-button" id="previous-button" type="button" aria-label="Previous track" title="Previous track" disabled>|◀</button>
+        <button class="player-button play-button" id="play-button" type="button" aria-label="Play" title="Play" disabled>▶</button>
+        <button class="player-button" id="next-button" type="button" aria-label="Next track" title="Next track" disabled>▶|</button>
+      </div>
+      <label class="volume-control" for="volume-slider">
+        <span aria-hidden="true">♪</span>
+        <input id="volume-slider" type="range" min="0" max="100" value="65">
+        <output id="volume-value" for="volume-slider">65</output>
+      </label>
+      <span class="player-status" id="player-status">add MP3 tracks in script.js</span>
+      <audio id="audio-player" preload="metadata"></audio>
+    </section>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">a safe place · est. 2016</p>
+          <h1 id="page-title">Welcome to my<br><span>playhouse!</span></h1>
+          <p class="hero-intro">My favorite place to run away when things go wrong.</p>
+          <a class="pill-link" href="#latest">take a peek <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-sticker" aria-label="A little reminder to stay cozy">
+          <span class="sticker-star" aria-hidden="true">✦</span>
+          <span>stay<br>cute!</span>
+          <span class="sticker-sparkle" aria-hidden="true">✧</span>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <aside class="left-column">
+          <section class="panel profile-panel" aria-labelledby="profile-title">
+            <div class="panel-heading">
+              <h2 id="profile-title">your host</h2><span class="tiny-star" aria-hidden="true">✦</span>
+            </div>
+            <p class="profile-name">hi, i'm dolly! <span aria-hidden="true">♡</span></p>
+            <p class="profile-copy">lover of all things cute and cozy. make yourself at home.</p>
+            <div class="status-line"><span class="online-dot"></span> probably napping</div>
+          </section>
+
+          <section class="panel mini-panel">
+            <div class="panel-heading"><h2>currently into</h2><span aria-hidden="true">☁</span></div>
+            <ul class="little-list">
+              <li>collecting trinkets</li>
+              <li>strawberry milk tea</li>
+              <li>otome games</li>
+            </ul>
+          </section>
+
+          <section class="panel faux-ad" aria-label="Rotating illustrated advertisement">
+            <a id="ad-link" href="https://caehdus.neocities.org/" target="_blank" rel="noopener noreferrer" aria-label="Visit Caehdus Archives">
+              <img id="ad-image" src="../images/caehdusarchives.png" alt="Caehdus Archives">
+            </a>
+            <span class="ad-disclaimer">sites that inspired this project - not sponsored</span>
+          </section>
+        </aside>
+
+        <section class="center-column" id="latest" aria-label="Blog posts">
+          <article class="panel post-card">
+            <div class="post-meta"><span>✿ mini life update</span><time datetime="2016-04-16">april 17, 2016</time></div>
+            <h2>Soft mornings &amp; slower days</h2>
+            <p class="post-lede">Lately I've been trying to make a little more room for the little things in my life. <a class="secret-charm" href="../home/book/index.html" target="_blank" rel="noopener noreferrer" title="???">✧</a></p>
+            <div class="post-art placeholder-art" role="img" aria-label="Pastel placeholder illustration of flowers and a cup of tea">
+              <span class="art-sun">☼</span><span class="art-flower flower-one">✿</span><span class="art-cup">☕</span><span class="art-flower flower-two">✿</span>
+              <span class="art-caption">a quiet afternoon</span>
+            </div>
+            <p>They say April flowers bring spring showers, but lately, I've been seeing more rain than flowers. At least I have an excuse to stay in and be lazy. <a class="secret-charm" href="../home/splat/index.html" target="_blank" rel="noopener noreferrer" title="???">♡</a></p>
+            <div class="post-footer"><a href="../archive/archive.html" class="text-link">read the archive <span aria-hidden="true">→</span></a><span>with love, dolly ♡</span></div>
+          </article>
+
+          <article class="panel post-card short-post">
+            <div class="post-meta"><span>✿ tiny thoughts</span><time datetime="2016-03-20">march 20, 2016</time></div>
+            <h2>A note to future me</h2>
+            <p>Remember to take a breather. When things get hard, take a nap. <span aria-hidden="true">♡</span></p>
+            <div class="post-footer"><a href="../archive/archive.html" class="text-link">more notes <span aria-hidden="true">→</span></a><span>♡ 12</span></div>
+          </article>
+        </section>
+
+        <aside class="right-column">
+          <section class="panel link-panel" aria-labelledby="link-title">
+            <div class="panel-heading"><h2 id="link-title">explore</h2><span aria-hidden="true">✧</span></div>
+            <p class="section-hint">explore the playhouse</p>
+            <div class="icon-grid">
+              <a class="icon-card" href="../about/about.html"><span class="icon-art">♡</span><span>about me</span></a>
+              <a class="icon-card" href="../archive/archive.html"><span class="icon-art">▤</span><span>the archive</span></a>
+              <a class="icon-card" href="../guestbook/guestbook.html"><span class="icon-art">✎</span><span>guestbook</span></a>
+              <a class="icon-card" href="../archive/archive.html"><span class="icon-art">✿</span><span>my journal</span></a>
+            </div>
+          </section>
+
+          <section class="panel note-panel">
+            <div class="panel-heading"><h2>scrapbook</h2><span aria-hidden="true">♡</span></div>
+            <div class="scroll-box scrapbook-box" tabindex="0" aria-label="Scrollable scrapbook notes">
+              <div class="scrap-note"><span aria-hidden="true">✦</span><p>the sky looked like cotton-candy today</p></div>
+              <div class="scrap-note"><span aria-hidden="true">☾</span><p>currently reading: madoka magica</p></div>
+              <div class="scrap-note"><span aria-hidden="true">♫</span><p>song of the week: young girl a by shiina mota</p></div>
+              <div class="scrap-note"><span aria-hidden="true">♡</span><p>i saw him again...</p></div>
+            </div>
+          </section>
+
+          <section class="panel visitor-panel">
+            <span class="visitor-icon" aria-hidden="true">✧</span>
+            <p>you are visitor <strong>000128</strong></p>
+            <span class="visitor-small">thanks for stopping by!</span>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>made with hopes &amp; dreams</span>
+      <a href="#top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">back to the top ↑</a>
+    </footer>
+  </div>
+  <div class="sparkle-cursor" aria-hidden="true">✦</div>
+</body>
+</html>

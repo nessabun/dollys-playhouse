@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff3f6">
+  <title>Guestbook — Dolly's Playhouse</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="site-shell" id="top">
+    <header class="topbar">
+      <a class="brand" href="../home/index.html"><span class="brand-star" aria-hidden="true">୨୧</span> dolly's playhouse</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../home/index.html">home</a>
+        <a class="nav-link" href="../about/about.html">about</a>
+        <a class="nav-link" href="../archive/archive.html">archive</a>
+        <a class="nav-link is-current" href="../guestbook/guestbook.html" aria-current="page">guestbook</a>
+      </nav>
+      <span class="online-note"><span class="online-dot"></span> online-ish</span>
+    </header>
+    <!-- Add MP3 files to the playlist in script.js; these custom controls stay independent of the audio element. -->
+    <section class="music-player" aria-label="Music player">
+      <div class="record-art" aria-hidden="true"><span>♫</span></div>
+      <div class="track-info" aria-live="polite">
+        <span class="eyebrow">now spinning <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span></span>
+        <strong id="track-title">your playlist</strong>        <span id="track-artist">Bunny's Cozy Corner</span>
+      </div>
+      <div class="player-controls">
+        <button class="player-button" id="shuffle-button" type="button" aria-label="Shuffle" aria-pressed="false" title="Shuffle" disabled>⤨</button>
+        <button class="player-button" id="previous-button" type="button" aria-label="Previous track" title="Previous track" disabled>|◀</button>
+        <button class="player-button play-button" id="play-button" type="button" aria-label="Play" title="Play" disabled>▶</button>
+        <button class="player-button" id="next-button" type="button" aria-label="Next track" title="Next track" disabled>▶|</button>
+      </div>
+      <label class="volume-control" for="volume-slider"><span aria-hidden="true">♪</span><input id="volume-slider" type="range" min="0" max="100" value="65" aria-label="Player volume"><output id="volume-value" for="volume-slider">65</output></label>
+      <span class="player-status" id="player-status" aria-live="polite">add MP3 tracks in script.js</span>
+      <audio id="audio-player" preload="metadata"></audio>
+    </section>
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">a safe place? · est. 2016</p>
+          <h1 id="page-title">Leave a little<br><span>trace</span></h1>
+          <p class="hero-intro">Write in the guestbook and leave a bit of yourself in the playhouse.</p>
+          <a class="pill-link" href="../home/index.html">back home <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-sticker" aria-label="A little reminder to stay cozy"><span class="sticker-star" aria-hidden="true">✦</span><span>run</span><span class="sticker-sparkle" aria-hidden="true">✧</span></div>
+      </section>
+      <div class="content-grid">
+        <aside class="left-column">
+          <section class="panel mini-panel">
+            <div class="panel-heading"><h2>guestbook rules</h2><span aria-hidden="true">♡</span></div>
+            <ul class="little-list"><li>be kind</li><li>say hello</li><li>leave some love</li></ul>
+          </section>
+        </aside>
+        <section class="center-column guestbook-entries" aria-label="Guestbook notes and replies">
+          <article class="panel comment-card">
+            <div class="comment-head"><span class="comment-avatar">☁</span><div><strong>sillypupowo</strong><time datetime="2016-03-18">march 18, 2016</time></div><span class="comment-heart" aria-hidden="true">♡</span></div>
+            <p>this blog is cute omg! i can't wait to see more! X3</p>
+            <div class="comment-reply"><span class="reply-mark" aria-hidden="true">↳</span><div><strong>dolly <span class="host-badge">host</span></strong><p>ur my first visitor! thank you so so much for visiting! </p></div></div>
+          </article>
+          <article class="panel comment-card">
+            <div class="comment-head"><span class="comment-avatar">✿</span><div><strong>russiachinaotp4evr</strong><time datetime="2016-04-03">april 3, 2016</time></div><span class="comment-heart" aria-hidden="true">♡</span></div>
+            <p>REMINDER THAT RUSSIA X CHINA IS THE BEST HETALIA SHIP!!! ROCHU 4 EVER!!!!. <a class="secret-charm" href="../guestbook/hand/index.html" target="_blank" rel="noopener noreferrer" title="???">✿</a></p>
+            <div class="comment-reply"><span class="reply-mark" aria-hidden="true">↳</span><div><strong>dolly <span class="host-badge">host</span></strong><p>that's some insane energy. i like it. might just give it a watch lololol</p></div></div>
+          </article>
+          <article class="panel comment-card">
+            <div class="comment-head"><span class="comment-avatar">☾</span><div><strong>anon</strong><time datetime="2017-07-13">july 13, 2017</time></div><span class="comment-heart" aria-hidden="true">♡</span></div>
+            <p>i heard that the owner of this blog killed themself last year over some boy. is that true lmao. that's so spooky and edgy <a class="secret-charm" href="../guestbook/petal/index.html" target="_blank" rel="noopener noreferrer" title="???">☾</a></p>
+            <div class="comment-reply"><span class="reply-mark" aria-hidden="true">↳</span><div><strong>dolly <span class="host-badge">host</span></strong><p>SHUTUPSHUTUPSHUTUPSHUTUPSTOPSTOPSTOPSHUTUPSHUTUPSHUTUPSTOPSTOPSTOP <a class="secret-charm" href="../guestbook/eye/index.html" target="_blank" rel="noopener noreferrer" title="???">✧</a></p></div></div>
+          </article>
+          <p class="guestbook-footnote">i see you · <a href="../home/index.html" class="text-link">back to the homepage →</a></p>
+        </section>
+        <aside class="right-column">
+          <section class="panel link-panel">
+            <div class="panel-heading"><h2>explore</h2><span aria-hidden="true">✧</span></div>
+            <p class="section-hint">explore the playhouse</p>
+            <div class="icon-grid">
+              <a class="icon-card" href="../about/about.html"><span class="icon-art">♡</span><span>about me</span></a>
+              <a class="icon-card" href="../archive/archive.html"><span class="icon-art">▤</span><span>the archive</span></a>
+              <a class="icon-card" href="../guestbook/guestbook.html"><span class="icon-art">✎</span><span>guestbook</span></a>
+              <a class="icon-card" href="../home/index.html"><span class="icon-art">⌂</span><span>home</span></a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <footer class="site-footer"><span>made with a little ribbon &amp; a lot of tea</span><a href="../home/index.html">back to home ↑</a></footer>
+  </div>
+  <div class="sparkle-cursor" aria-hidden="true">✦</div>
+</body>
+</html>

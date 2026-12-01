@@ -1,0 +1,168 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #333;
+  color: #f5f0e8;
+  font-family: Georgia, "Times New Roman", serif;
+  cursor: default;
+}
+
+.scene {
+  display: grid;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+}
+
+.bee {
+  display: grid;
+  width: min(70vw, 70svh);
+  height: min(70vw, 70svh);
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: inherit;
+}
+
+.bee img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.dialogue {
+  position: fixed;
+  z-index: 2;
+  right: clamp(18px, 5vw, 72px);
+  bottom: clamp(18px, 5vh, 56px);
+  left: clamp(18px, 5vw, 72px);
+  min-height: 104px;
+  padding: 22px clamp(20px, 4vw, 48px);
+  border: 1px solid rgba(245, 240, 232, 0.62);
+  background: rgba(18, 18, 18, 0.9);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+  transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+.dialogue.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dialogue-text {
+  margin: 0;
+  padding-right: 28px;
+  font-size: clamp(19px, 2.4vw, 28px);
+  line-height: 1.45;
+}
+
+.continue-indicator {
+  position: absolute;
+  right: 20px;
+  bottom: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 19px;
+  line-height: 1;
+  animation: indicator-pulse 1.35s ease-in-out infinite;
+}
+
+.continue-indicator[hidden] {
+  display: none;
+}
+
+.hand-cursor {
+  position: fixed;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  display: none;
+  width: 68px;
+  height: 108px;
+  pointer-events: none;
+  transform: translate(-50%, -3px);
+}
+
+.hand-cursor img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+body.hand-active {
+  cursor: none;
+}
+
+body.hand-active .bee {
+  cursor: none;
+}
+
+body.hand-active .hand-cursor {
+  display: block;
+}
+
+body.finished .dialogue {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+@media (max-width: 600px) {
+  .dialogue {
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: 16px;
+    min-height: 92px;
+    padding: 18px 20px;
+  }
+
+  .dialogue-text {
+    font-size: clamp(17px, 5vw, 22px);
+  }
+
+  .continue-indicator {
+    right: 15px;
+    bottom: 10px;
+  }
+
+  .bee {
+    width: min(78vw, 60svh);
+    height: min(78vw, 60svh);
+  }
+
+  .hand-cursor {
+    width: 56px;
+    height: 90px;
+  }
+}
+
+@keyframes indicator-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .continue-indicator {
+    animation: none;
+  }
+}

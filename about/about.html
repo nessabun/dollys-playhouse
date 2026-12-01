@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff3f6">
+  <title>About - Dolly's Playhouse</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="site-shell" id="top">
+    <header class="topbar">
+      <a class="brand" href="../home/index.html"><span class="brand-star" aria-hidden="true">୨୧</span> dolly's playhouse</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../home/index.html">home</a>
+        <a class="nav-link is-current" href="../about/about.html" aria-current="page">about</a>
+        <a class="nav-link" href="../archive/archive.html">archive</a>
+        <a class="nav-link" href="../guestbook/guestbook.html">guestbook</a>
+      </nav>
+      <span class="online-note"><span class="online-dot"></span> online-ish</span>
+    </header>
+    <section class="music-player" aria-label="Music player">
+      <div class="record-art" aria-hidden="true"><span>♫</span></div>
+      <div class="track-info" aria-live="polite">
+        <span class="eyebrow">now spinning <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span></span>
+        <strong id="track-title">your playlist</strong>        <span id="track-artist">Bunny's Cozy Corner</span>
+      </div>
+      <div class="player-controls">
+        <button class="player-button" id="shuffle-button" type="button" aria-label="Shuffle" aria-pressed="false" title="Shuffle" disabled>⤨</button>
+        <button class="player-button" id="previous-button" type="button" aria-label="Previous track" title="Previous track" disabled>|◀</button>
+        <button class="player-button play-button" id="play-button" type="button" aria-label="Play" title="Play" disabled>▶</button>
+        <button class="player-button" id="next-button" type="button" aria-label="Next track" title="Next track" disabled>▶|</button>
+      </div>
+      <label class="volume-control" for="volume-slider"><span aria-hidden="true">♪</span><input id="volume-slider" type="range" min="0" max="100" value="65" aria-label="Player volume"><output id="volume-value" for="volume-slider">65</output></label>
+      <span class="player-status" id="player-status" aria-live="polite">add MP3 tracks in script.js</span>
+      <audio id="audio-player" preload="metadata"></audio>
+    </section>
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">a safe place · est. 2016</p>
+          <h1 id="page-title">A little about<br><span>Dolly</span></h1>
+          <p class="hero-intro">Get to know me!</p>
+          <a class="pill-link" href="../home/index.html">back home <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-sticker" aria-label="A little reminder to stay cozy"><span class="sticker-star" aria-hidden="true">✦</span><span>stay<br>cute!</span><span class="sticker-sparkle" aria-hidden="true">✧</span></div>
+      </section>
+      <div class="content-grid">
+        <aside class="left-column">
+          <section class="panel profile-panel" aria-labelledby="profile-title">
+            <div class="panel-heading"><h2 id="profile-title">your host</h2><span class="tiny-star" aria-hidden="true">✦</span></div>
+            <p class="profile-name">hi, i'm dolly! <span aria-hidden="true">♡</span></p>
+            <p class="profile-copy">lover of all things cute and cozy. make yourself at home. <a class="secret-charm" href="../about/raster/index.html" target="_blank" rel="noopener noreferrer" title="???">✿</a></p>
+            <div class="status-line"><span class="online-dot"></span> probably napping</div>
+          </section>
+        </aside>
+        <section class="center-column">
+          <article class="panel post-card">
+            <div class="post-meta"><span>✿ about me</span><span>with love</span></div>
+            <h2>Who is Dolly?</h2>
+            <p class="post-lede">My name is Dolly! I am a big fan of all things cute and cozy :3. My fave color is pink, especially pastel pink. I like to listen to good music, read good books and manga and eat good food. I think I'd have to say my favorite dessert is chocolate chip cookies because they smell nostalgic to me. I'm not sure why, haha. I love bunnies because they are so cute and smol! I, too, wish to be an innocent, fluffy little creature XD! My favorite game at the moment is roblox, especially MeepCity! As of right now, I'm into vocaloid music, my current fave being ECHO by Crusher-P. And as of right now, I really like watching an anime called Ouran High School Host Club! I will try to update this page regularly when I can :D!<a class="secret-charm" href="../about/pinata/index.html" target="_blank" rel="noopener noreferrer" title="???">✧</a></p>
+            <div class="post-footer"><a href="../home/index.html" class="text-link">return to the homepage <span aria-hidden="true">→</span></a><span>yours truly, dolly ♡</span></div>
+          </article>
+        </section>
+        <aside class="right-column">
+          <section class="panel link-panel">
+            <div class="panel-heading"><h2>explore</h2><span aria-hidden="true">✧</span></div>
+            <p class="section-hint">explore the playhouse</p>
+            <div class="icon-grid">
+              <a class="icon-card" href="../about/about.html"><span class="icon-art">♡</span><span>about me</span></a>
+              <a class="icon-card" href="../archive/archive.html"><span class="icon-art">▤</span><span>the archive</span></a>
+              <a class="icon-card" href="../guestbook/guestbook.html"><span class="icon-art">✎</span><span>guestbook</span></a>
+              <a class="icon-card" href="../home/index.html"><span class="icon-art">⌂</span><span>home</span></a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <footer class="site-footer"><span>made with hopes &amp; dreams</span><a href="../home/index.html">back to home ↑</a></footer>
+  </div>
+  <div class="sparkle-cursor" aria-hidden="true">✦</div>
+</body>
+</html>

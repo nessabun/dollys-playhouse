@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Petals</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="scene">
+    <div class="flower-stage">
+      <div class="pluck-lines" id="pluck-lines" aria-live="polite"></div>
+      <div class="flower" id="flower" role="group" aria-label="White flower with 12 petals">
+        <div class="petals" id="petals"></div>
+        <div class="flower-center" aria-hidden="true"></div>
+      </div>
+    </div>
+  </main>
+
+  <section class="dialogue is-hidden" id="dialogue-box" aria-label="Dialogue">
+    <p class="dialogue-text" id="dialogue-text" aria-live="polite"></p>
+    <button class="continue-indicator" id="continue-button" type="button" aria-label="Continue" hidden>&gt;</button>
+  </section>
+</body>
+</html>

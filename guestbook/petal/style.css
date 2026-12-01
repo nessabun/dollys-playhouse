@@ -1,0 +1,245 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  transition: background-color 1.2s ease;
+}
+
+body.after-flower {
+  background: #310008;
+}
+
+body.laughter {
+  background: #f00016;
+}
+
+body.silence {
+  background: #000;
+}
+
+.scene {
+  display: grid;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+}
+
+.flower-stage {
+  position: relative;
+  display: grid;
+  width: min(76vw, 360px);
+  aspect-ratio: 1;
+  place-items: center;
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+
+.flower-stage.is-gone {
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+}
+
+.flower {
+  position: relative;
+  width: min(68vw, 300px);
+  aspect-ratio: 1;
+}
+
+.petals {
+  position: absolute;
+  inset: 0;
+}
+
+.petal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(29px, 9vw, 42px);
+  height: clamp(66px, 19vw, 88px);
+  padding: 0;
+  border: 1px solid #e8e8e8;
+  border-radius: 50% 50% 46% 46%;
+  background: #fff;
+  box-shadow: inset -4px -5px 0 rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-58px);
+  transform-origin: center;
+  transition: opacity 220ms ease, scale 220ms ease, background-color 180ms ease;
+}
+
+.petal:hover,
+.petal:focus-visible {
+  background: #f1e7e8;
+  outline: 2px solid #f4a8b0;
+  outline-offset: 3px;
+}
+
+.petal.is-plucked {
+  opacity: 0;
+  scale: 0.25;
+  pointer-events: none;
+}
+
+.flower-center {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: clamp(42px, 13vw, 60px);
+  aspect-ratio: 1;
+  border: 2px solid #f2eeee;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.18);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.pluck-lines {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: calc(100% + 15px);
+  left: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
+  text-align: center;
+  text-shadow: 0 2px 8px #000;
+}
+
+.pluck-line {
+  font-size: clamp(13px, 2.5vw, 18px);
+  line-height: 1.2;
+  animation: line-appear 220ms ease both;
+}
+
+.pluck-line.loves {
+  color: #fff;
+}
+
+.pluck-line.not-loved {
+  color: #ff5261;
+}
+
+.dialogue {
+  position: fixed;
+  z-index: 3;
+  right: clamp(16px, 5vw, 72px);
+  bottom: max(clamp(16px, 5vh, 56px), env(safe-area-inset-bottom));
+  left: clamp(16px, 5vw, 72px);
+  min-height: 112px;
+  padding: clamp(19px, 4vw, 32px) clamp(22px, 5vw, 52px);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  background: #050505;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  transition: opacity 350ms ease, visibility 350ms ease, color 180ms ease;
+}
+
+.dialogue.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dialogue-text {
+  margin: 0;
+  padding-right: 35px;
+  color: #e7a0a5;
+  font-size: clamp(19px, 2.7vw, 30px);
+  line-height: 1.45;
+  transition: color 250ms ease, font-size 250ms ease;
+}
+
+body.laughter .dialogue-text {
+  color: #ff2639;
+}
+
+body.silence .dialogue-text {
+  color: #fff;
+}
+
+.dialogue-text.is-larger {
+  font-size: clamp(23.75px, 3.375vw, 37.5px);
+}
+
+.continue-indicator {
+  position: absolute;
+  right: clamp(16px, 3vw, 26px);
+  bottom: 12px;
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  animation: indicator-pulse 1.1s ease-in-out infinite;
+}
+
+.continue-indicator[hidden] {
+  display: none;
+}
+
+body.shake {
+  animation: screen-shake 420ms ease-in-out;
+}
+
+body.finished .scene,
+body.finished .dialogue {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 500ms ease, visibility 500ms ease;
+}
+
+@keyframes indicator-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes screen-shake {
+  0%, 100% { transform: translateX(0); }
+  15%, 55% { transform: translateX(-8px); }
+  30%, 70% { transform: translateX(8px); }
+  45%, 85% { transform: translateX(-4px); }
+}
+
+@keyframes line-appear {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .dialogue {
+    right: 16px;
+    left: 16px;
+    min-height: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

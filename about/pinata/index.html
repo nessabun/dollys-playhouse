@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5df">
+  <title>Piñata Party</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="scene">
+    <!-- Instructions stay above the game while the hanging piñata swings below. -->
+    <header class="intro">
+      <h1>Piñata Party!</h1>
+      <p>Click the piñata to take a swing</p>
+    </header>
+
+    <!-- The rope and piñata share a rotating parent to swing like a pendulum. -->
+    <div class="hanger">
+      <div class="rope"></div>
+      <button class="pinata" type="button" aria-label="Hit the piñata">
+        <img src="images/pinata.png" alt="A colorful piñata hanging from a string">
+      </button>
+    </div>
+
+    <!-- This image follows desktop pointer movement; touch devices use their normal cursor. -->
+    <div class="stick-cursor" aria-hidden="true">
+      <img src="images/pinatastick.png" alt="">
+    </div>
+    <div class="confetti-layer" aria-hidden="true"></div>
+  </main>
+</body>
+</html>

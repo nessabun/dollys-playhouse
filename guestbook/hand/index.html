@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe6">
+  <title>Cut me</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+
+    <section class="stage" aria-label="Interactive palm illustration">
+      <svg class="hand" viewBox="0 0 500 500" role="img" aria-labelledby="hand-title hand-description">
+        <defs>
+          <mask id="hand-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="500" style="mask-type: alpha">
+            <!-- The PNG's transparency clips ink to the photographed hand and arm. -->
+            <image href="handup.png" width="500" height="500"></image>
+          </mask>
+        </defs>
+        <image href="handup.png" width="500" height="500"></image>
+        <!-- Ink is drawn across the hand but only the PNG's opaque pixels show. -->
+        <g class="ink" mask="url(#hand-mask)" aria-hidden="true"></g>
+      </svg>
+      <div class="tickle-notes" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <div class="falling-ink" aria-hidden="true"></div>
+
+  <div class="draw-overlay" id="draw-overlay" aria-hidden="true">
+  </div>
+
+  <div class="hmm-cursor" aria-hidden="true">
+    <img src="hmm.png" alt="">
+  </div>
+
+</body>
+</html>
